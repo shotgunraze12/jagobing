@@ -1,3 +1,8 @@
+
+
+
+HTML icon
+index
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -1284,22 +1289,20 @@
       let filename = '';
       if (type === 'attendance') {
         filename = 'jagobing-rekap-absensi.csv';
-        csv = 'Tanggal,Kelas,Siswa,Status,Catatan
-';
+        csv = 'Tanggal,Kelas,Siswa,Status,Catatan\n';
         state.attendance.forEach(a => {
           const b = state.batches.find(x => x.id === a.batchId)?.name || a.batchId;
           const s = state.users.find(x => x.id === a.studentId)?.name || a.studentId;
-          csv += `"${a.date}","${b}","${s}","${a.status}","${a.note.replace(/"/g, '""')}"
-`;
+          const safeNote = (a.note || '').split('"').join('""');
+          csv += `"${a.date}","${b}","${s}","${a.status}","${safeNote}"\n`;
         });
       } else {
         filename = 'jagobing-laporan-spp.csv';
-        csv = 'No Invoice,Tanggal,Siswa,Paket,Nominal,Status,Keterangan
-';
+        csv = 'No Invoice,Tanggal,Siswa,Paket,Nominal,Status,Keterangan\n';
         state.invoices.forEach(i => {
           const s = state.users.find(x => x.id === i.studentId)?.name || i.studentId;
-          csv += `"${i.id}","${i.date}","${s}","${i.packageLabel}",${i.amount},"${i.status}","${i.proofNote}"
-`;
+          const safeProof = (i.proofNote || '').split('"').join('""');
+          csv += `"${i.id}","${i.date}","${s}","${i.packageLabel}",${i.amount},"${i.status}","${safeProof}"\n`;
         });
       }
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -2286,3 +2289,4 @@
   </script>
 </body>
 </html>
+Checking website code for quote formatting errors
