@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jagobing — English Course Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Brand Identity Palette (jagobing identity-01.svg) */
+      --bg-dark: #4E2A15;
+      --accent-gold: #F6E098;
+      --bg-cream: #FDF7F2;
+      --surface-white: #FFFFFF;
+
+      /* 5 Official Swatches */
+      --swatch-1: #69352B; /* Deep Mahogany - Active / Hadir / Paid */
+      --swatch-2: #924940; /* Warm Rust - Assessed / Ready */
+      --swatch-3: #C55B56; /* Terracotta Red - Alpa / Overdue / Alert */
+      --swatch-4: #D98276; /* Muted Coral - Booked / Pending / Draft */
+      --swatch-5: #E9AC9B; /* Soft Peach - Onboarding / Soft Border */
+
+      /* Derived Alpha Tints from Official Palette Only */
+      --tint-peach-soft: rgba(233, 172, 155, 0.22);
+      --tint-peach-hover: rgba(233, 172, 155, 0.35);
+      --tint-gold-soft: rgba(246, 224, 152, 0.16);
+      --border-warm: rgba(105, 53, 43, 0.16);
+      --shadow-warm: 0 10px 28px rgba(78, 42, 21, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--bg-dark);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .font-brand {
+      font-family: 'Darumadrop One', cursive, sans-serif;
+      letter-spacing: 0.4px;
+    }
+
+    /* Official 5-Swatch Ribbon (from bottom of jagobing identity-01.svg) */
+    .swatch-ribbon {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 10px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .swatch-ribbon span:nth-child(1) { background: var(--swatch-1); }
+    .swatch-ribbon span:nth-child(2) { background: var(--swatch-2); }
+    .swatch-ribbon span:nth-child(3) { background: var(--swatch-3); }
+    .swatch-ribbon span:nth-child(4) { background: var(--swatch-4); }
+    .swatch-ribbon span:nth-child(5) { background: var(--swatch-5); }
+
+    /* Brand Wordmark SVG Container */
+    .jb-logo-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--bg-dark);
+      color: var(--accent-gold);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--swatch-1);
+      transform: translateY(-1px);
+    }
+    .btn-gold {
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--swatch-2);
+      color: var(--bg-cream);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--swatch-1);
+    }
+    .btn-outline {
+      background: var(--surface-white);
+      color: var(--bg-dark);
+      border-color: var(--border-warm);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--tint-peach-soft);
+      border-color: var(--swatch-4);
+    }
+    .btn-danger {
+      background: var(--swatch-3);
+      color: var(--bg-cream);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .badge-mahogany { background: var(--swatch-1); color: var(--bg-cream); }
+    .badge-rust { background: var(--swatch-2); color: var(--bg-cream); }
+    .badge-alert { background: var(--swatch-3); color: var(--bg-cream); }
+    .badge-coral { background: var(--swatch-4); color: var(--bg-dark); }
+    .badge-peach { background: var(--swatch-5); color: var(--bg-dark); }
+    .badge-gold { background: var(--accent-gold); color: var(--bg-dark); }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-warm);
+    }
+    .card-cream {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--swatch-5);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--swatch-1);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--surface-white);
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.9rem;
+      color: var(--bg-dark);
+      transition: border-color 0.15s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--swatch-2);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--tint-peach-soft);
+      color: var(--swatch-1);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1.5px solid var(--swatch-5);
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-warm);
+      vertical-align: middle;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* LOGIN SCREEN */
+    .login-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+    }
+    .login-brand-pane {
+      background: var(--bg-dark);
+      color: var(--accent-gold);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .login-brand-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 36px;
+      text-align: center;
+    }
+    .login-logo-box {
+      width: min(320px, 78%);
+      margin-bottom: 18px;
+    }
+    .login-tagline {
+      color: var(--swatch-5);
+      font-size: 1rem;
+      max-width: 380px;
+      line-height: 1.6;
+    }
+    .login-form-pane {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 24px;
+      background: var(--bg-cream);
+    }
+    .login-box {
+      width: 100%;
+      max-width: 460px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--tint-peach-soft);
+      padding: 5px;
+      border-radius: 13px;
+      margin-bottom: 20px;
+    }
+    .auth-tab {
+      padding: 9px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--swatch-1);
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--bg-dark);
+      color: var(--accent-gold);
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .demo-card {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--surface-white);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .demo-card:hover {
+      border-color: var(--swatch-2);
+      background: var(--tint-peach-soft);
+      transform: translateY(-1px);
+    }
+    .demo-card-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--bg-dark);
+    }
+    .demo-card-sub {
+      font-size: 0.75rem;
+      color: var(--swatch-2);
+      margin-top: 2px;
+    }
+
+    /* APP SHELL */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 268px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--bg-dark);
+      color: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar-top {
+      padding: 22px 18px 14px;
+    }
+    .sidebar-logo {
+      width: 172px;
+      margin: 0 auto 14px;
+    }
+    .user-pill {
+      background: var(--tint-gold-soft);
+      border: 1px solid rgba(246, 224, 152, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .user-pill-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--accent-gold);
+    }
+    .user-pill-role {
+      font-size: 0.76rem;
+      color: var(--swatch-5);
+      margin-top: 2px;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--bg-cream);
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .nav-item:hover {
+      background: rgba(246, 224, 152, 0.1);
+    }
+    .nav-item.active {
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      font-weight: 700;
+    }
+    .sidebar-bottom {
+      padding: 16px 18px 20px;
+      border-top: 1px solid rgba(246, 224, 152, 0.15);
+    }
+    .switcher-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--swatch-5);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .switcher-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .switcher-btn {
+      padding: 6px 8px;
+      font-size: 0.74rem;
+      border-radius: 8px;
+      border: 1px solid rgba(246, 224, 152, 0.25);
+      background: transparent;
+      color: var(--accent-gold);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .switcher-btn:hover {
+      background: var(--tint-gold-soft);
+    }
+
+    /* MAIN CONTENT */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      background: var(--surface-white);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .page-title {
+      font-family: 'Darumadrop One', cursive, sans-serif;
+      font-size: 1.75rem;
+      color: var(--bg-dark);
+      line-height: 1.15;
+    }
+    .page-subtitle {
+      font-size: 0.85rem;
+      color: var(--swatch-2);
+    }
+    .content-body {
+      padding: 26px 28px 48px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* KPI Grid & Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--swatch-2);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin: 4px 0;
+    }
+    .kpi-note {
+      font-size: 0.78rem;
+      color: var(--swatch-1);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: var(--bg-dark);
+      color: var(--bg-cream);
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-banner h2 {
+      font-family: 'Darumadrop One', cursive, sans-serif;
+      font-size: 1.7rem;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--tint-peach-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--swatch-1);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Onboarding Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .step-item {
+      background: var(--surface-white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 14px;
+      position: relative;
+    }
+    .step-item.active {
+      border-color: var(--bg-dark);
+      background: var(--accent-gold);
+    }
+    .step-item.done {
+      border-color: var(--swatch-1);
+      background: var(--tint-peach-soft);
+    }
+    .step-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--swatch-2);
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 2px;
+      color: var(--bg-dark);
+    }
+
+    /* Quiz Options */
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: var(--surface-white);
+      font-size: 0.9rem;
+    }
+    .quiz-option:hover {
+      background: var(--tint-peach-soft);
+    }
+    .quiz-option input {
+      accent-color: var(--bg-dark);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(78, 42, 21, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-card {
+      background: var(--surface-white);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(78, 42, 21, 0.25);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--bg-dark);
+      color: var(--accent-gold);
+      border: 1.5px solid var(--accent-gold);
+      padding: 12px 18px;
+      border-radius: 13px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 28px rgba(78, 42, 21, 0.28);
+      z-index: 200;
+      animation: slideUp 0.2s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 960px) {
+      .login-shell { grid-template-columns: 1fr; }
+      .login-brand-center { padding: 32px 20px; }
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; }
+      .grid-4, .grid-3, .grid-2, .stepper { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    // =========================================================
+    // EXACT BRAND WORDMARK SVG (Matches jagobing identity-01.svg)
+    // =========================================================
+    function getJagobingLogoSVG(className = 'jb-logo-svg') {
+      return `<svg class="${className}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 112" fill="none" role="img" aria-label="jagobing logo">
+  <!-- Macron directly above 'o' -->
+  <path d="M 127 21.5 L 157 21" stroke="#F6E098" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- 'j' -->
+  <circle cx="43" cy="27.5" r="5.4" fill="#F6E098"/>
+  <path d="M 43.5 42.5 L 43 66.5 C 42.8 74.5 38.5 78.5 32.5 77.5" stroke="#F6E098" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 'a' -->
+  <path d="M 79.5 44.5 C 75.5 41.5 67.5 41.5 63.5 46.5 C 59.5 51.5 59.5 62.5 64 67.5 C 68.5 72 76 70.5 79.8 66 M 80 43.5 L 80.5 69.5" stroke="#F6E098" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 'g' (first) -->
+  <path d="M 115.5 44.5 C 111.5 41.5 103.5 41.5 99.5 46.5 C 95.5 51.5 95.5 62 100 66.8 C 104.5 71 112 69.5 115.8 65 M 116 43.5 L 116 74.5 C 116 83 110 87.5 101.5 86" stroke="#F6E098" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 'o' -->
+  <path d="M 142.5 42.2 C 134 42.2 129.5 48.5 129.5 56.5 C 129.5 64.5 134 70.8 142.5 70.8 C 151 70.8 155.5 64.5 155.5 56.5 C 155.5 48.5 151 42.2 142.5 42.2 Z" stroke="#F6E098" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 'b' -->
+  <path d="M 170.5 24.5 L 170.5 69.5 M 170.8 46 C 174.5 41.8 182.5 41.5 187 46.2 C 191.5 51 191.5 62 187 66.8 C 182.5 71.2 174.5 70.5 170.8 66.5" stroke="#F6E098" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Smile curve nestled beneath 'o' and left edge of 'b' -->
+  <path d="M 136 83.5 Q 154.5 97.5 173 83.5" stroke="#F6E098" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+
+  <!-- 'i' -->
+  <circle cx="205.5" cy="28" r="5.4" fill="#F6E098"/>
+  <path d="M 205.5 43.5 L 205.5 69.5" stroke="#F6E098" stroke-width="9.5" stroke-linecap="round"/>
+
+  <!-- 'n' -->
+  <path d="M 222.5 43.5 L 222.5 69.5 M 222.8 49.5 C 226.5 42.5 236.5 41.5 241.5 46.5 C 244.5 49.5 244.5 54 244.5 69.5" stroke="#F6E098" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 'g' (second) -->
+  <path d="M 278.5 44.5 C 274.5 41.5 266.5 41.5 262.5 46.5 C 258.5 51.5 258.5 62 263 66.8 C 267.5 71 275 69.5 278.8 65 M 279 43.5 L 279 74.5 C 279 83 273 87.5 264.5 86" stroke="#F6E098" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+    }
+
+    function getSwatchRibbonHTML() {
+      return `<div class="swatch-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>`;
+    }
+
+    // =========================================================
+    // DIAGNOSTIC QUIZ QUESTIONS (5 Questions)
+    // =========================================================
+    const DIAGNOSTIC_QUESTIONS = [
+      {
+        id: 'q1',
+        question: '1. Choose the correct sentence for a daily routine:',
+        options: [
+          'She go to the office every morning at 8 AM.',
+          'She goes to the office every morning at 8 AM.',
+          'She going to the office every morning at 8 AM.'
+        ],
+        answer: 1
+      },
+      {
+        id: 'q2',
+        question: '2. "I _____ my keys yesterday, so I could not open the door."',
+        options: ['lose', 'lost', 'have losing'],
+        answer: 1
+      },
+      {
+        id: 'q3',
+        question: '3. Which word is closest in meaning to "confident"?',
+        options: ['Self-assured', 'Hesitant', 'Exhausted'],
+        answer: 0
+      },
+      {
+        id: 'q4',
+        question: '4. "If it _____ tomorrow, we will hold the speaking club online."',
+        options: ['rains', 'rained', 'will rain'],
+        answer: 0
+      },
+      {
+        id: 'q5',
+        question: '5. Choose the most natural response to "How do you find the new project?"',
+        options: [
+          'I found it on my desk this morning.',
+          'It is quite challenging, but I am learning a lot.',
+          'Yes, I find every day.'
+        ],
+        answer: 1
+      }
+    ];
+
+    const SPEAKING_SLOTS = [
+      'Senin, 30 Nov 2026 • 16:00 WIB (Zoom)',
+      'Senin, 30 Nov 2026 • 19:30 WIB (Zoom)',
+      'Selasa, 1 Des 2026 • 17:00 WIB (Zoom)',
+      'Rabu, 2 Des 2026 • 19:00 WIB (Offline / Zoom)'
+    ];
+
+    // =========================================================
+    // INITIAL SEED DATA & LOCALSTORAGE SYNC
+    // =========================================================
+    const STORAGE_KEY = 'jagobing_portal_state_v2';
+
+    const DEFAULT_STATE = {
+      currentUserId: null,
+      activeTab: 'dashboard',
+      authMode: 'login', // 'login' | 'register'
+      users: [
+        {
+          id: 'stu-nadia',
+          name: 'Nadia Putri',
+          email: 'nadia@student.jagobing.id',
+          role: 'student',
+          status: 'onboarding', // 'onboarding' | 'active'
+          batchId: null,
+          level: 'Belum Ditentukan',
+          quotaTotal: 0,
+          quotaUsed: 0,
+          onboarding: {
+            profileCompleted: true,
+            goal: 'Business English & Meeting Fluency',
+            preferredTime: 'Malam (19:00 - 21:00 WIB)',
+            selfRating: 'Bisa paham bacaan, masih ragu saat berbicara',
+            quizCompleted: true,
+            quizScore: 4,
+            speakingSlot: 'Senin, 30 Nov 2026 • 19:30 WIB (Zoom)',
+            stage: 'booked', // 'new' | 'booked' | 'assessed' | 'placed'
+            rubric: null
+          }
+        },
+        {
+          id: 'stu-dimas',
+          name: 'Dimas Prakoso',
+          email: 'dimas@student.jagobing.id',
+          role: 'student',
+          status: 'onboarding',
+          batchId: null,
+          level: 'Rekomendasi: Elementary (A2)',
+          quotaTotal: 0,
+          quotaUsed: 0,
+          onboarding: {
+            profileCompleted: true,
+            goal: 'Daily Conversation & Travel',
+            preferredTime: 'Sore (16:00 - 18:00 WIB)',
+            selfRating: 'Pemula, ingin lancar percakapan dasar',
+            quizCompleted: true,
+            quizScore: 3,
+            speakingSlot: 'Sabtu, 28 Nov 2026 • 10:00 WIB (Selesai)',
+            stage: 'assessed',
+            rubric: {
+              grammar: 3,
+              vocabulary: 3,
+              listening: 4,
+              speaking: 3,
+              recommendedLevel: 'Elementary (A2)',
+              notes: 'Kosakata dasar cukup baik dan responsif saat mendengarkan. Perlu latihan struktur Simple Past dan kepercayaan diri merangkai kalimat.'
+            }
+          }
+        },
+        {
+          id: 'stu-raka',
+          name: 'Raka Pratama',
+          email: 'raka@student.jagobing.id',
+          role: 'student',
+          status: 'active',
+          batchId: 'batch-01',
+          level: 'Pre-Intermediate (B1)',
+          quotaTotal: 8,
+          quotaUsed: 6,
+          onboarding: {
+            profileCompleted: true,
+            goal: 'Career & Interview Preparation',
+            preferredTime: 'Selasa & Kamis (19:00 WIB)',
+            selfRating: 'Menengah',
+            quizCompleted: true,
+            quizScore: 5,
+            speakingSlot: 'Selesai',
+            stage: 'placed',
+            rubric: {
+              grammar: 4,
+              vocabulary: 4,
+              listening: 4,
+              speaking: 4,
+              recommendedLevel: 'Pre-Intermediate (B1)',
+              notes: 'Sudah lancar bercerita, siap masuk kelas diskusi terstruktur.'
+            }
+          }
+        },
+        {
+          id: 'stu-salsa',
+          name: 'Salsabila Azzahra',
+          email: 'salsa@student.jagobing.id',
+          role: 'student',
+          status: 'active',
+          batchId: 'batch-02',
+          level: 'Elementary (A2)',
+          quotaTotal: 8,
+          quotaUsed: 3,
+          onboarding: {
+            profileCompleted: true,
+            goal: 'Daily Conversation',
+            preferredTime: 'Rabu & Jumat (17:00 WIB)',
+            selfRating: 'Dasar',
+            quizCompleted: true,
+            quizScore: 3,
+            speakingSlot: 'Selesai',
+            stage: 'placed',
+            rubric: null
+          }
+        },
+        {
+          id: 'tch-clara',
+          name: 'Ms. Clara',
+          email: 'clara@jagobing.id',
+          role: 'teacher',
+          specialty: 'Speaking, Business English & CEFR Assessor'
+        },
+        {
+          id: 'stf-admin',
+          name: 'Admin Jagobing',
+          email: 'admin@jagobing.id',
+          role: 'staff',
+          title: 'Co-Founder & Academic Operations'
+        }
+      ],
+      batches: [
+        {
+          id: 'batch-01',
+          name: 'Pre-Intermediate (B1) — Batch 04',
+          level: 'Pre-Intermediate (B1)',
+          teacherId: 'tch-clara',
+          schedule: 'Selasa & Kamis • 19:00 - 20:30 WIB',
+          nextSessionDate: 'Selasa, 1 Des 2026 • 19:00 WIB',
+          nextTopic: 'Session 7: Expressing Opinions & Polite Disagreement',
+          meetingLink: 'https://meet.google.com/jagobing-b1-04',
+          capacity: 6
+        },
+        {
+          id: 'batch-02',
+          name: 'Elementary (A2) — Batch 06',
+          level: 'Elementary (A2)',
+          teacherId: 'tch-clara',
+          schedule: 'Rabu & Jumat • 17:00 - 18:30 WIB',
+          nextSessionDate: 'Rabu, 2 Des 2026 • 17:00 WIB',
+          nextTopic: 'Session 4: Storytelling in Past Tense',
+          meetingLink: 'https://meet.google.com/jagobing-a2-06',
+          capacity: 6
+        }
+      ],
+      materials: [
+        {
+          id: 'mat-1',
+          batchId: 'batch-01',
+          sessionNum: 6,
+          title: 'Module 06: Workplace Small Talk & Networking',
+          type: 'PDF + Audio Listening',
+          status: 'published',
+          summary: 'Membahas frasa pembuka percakapan profesional dan latihan roleplay 10 menit.'
+        },
+        {
+          id: 'mat-2',
+          batchId: 'batch-01',
+          sessionNum: 7,
+          title: 'Module 07: Expressing Opinions & Polite Disagreement',
+          type: 'PDF Worksheet',
+          status: 'published',
+          summary: 'Persiapan kosakata diskusi dan studi kasus rapat tim.'
+        },
+        {
+          id: 'mat-3',
+          batchId: 'batch-02',
+          sessionNum: 4,
+          title: 'Module 04: Storytelling in Past Tense',
+          type: 'PDF + Flashcards',
+          status: 'published',
+          summary: 'Latihan irregular verbs melalui cerita pengalaman liburan.'
+        }
+      ],
+      attendance: [
+        { id: 'att-1', date: '2026-11-26', batchId: 'batch-01', studentId: 'stu-raka', status: 'Hadir', note: 'Aktif berdiskusi, pelafalan meningkat.' },
+        { id: 'att-2', date: '2026-11-24', batchId: 'batch-01', studentId: 'stu-raka', status: 'Hadir', note: 'Tepat waktu.' },
+        { id: 'att-3', date: '2026-11-25', batchId: 'batch-02', studentId: 'stu-salsa', status: 'Izin', note: 'Izin acara keluarga H-1.' }
+      ],
+      leaveRequests: [
+        { id: 'lv-1', studentId: 'stu-raka', batchId: 'batch-01', sessionDate: '2026-12-03', reason: 'Ada jadwal lembur kantor', status: 'Pending' }
+      ],
+      invoices: [
+        { id: 'INV-2026-101', studentId: 'stu-raka', packageLabel: 'Paket Reguler 8x Sesi (Renewal)', amount: 650000, status: 'Pending', date: '2026-11-27', proofNote: 'Transfer BCA a.n. Raka Pratama' },
+        { id: 'INV-2026-098', studentId: 'stu-salsa', packageLabel: 'Paket Reguler 8x Sesi', amount: 650000, status: 'Paid', date: '2026-11-10', proofNote: 'Terverifikasi Admin' }
+      ],
+      modal: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const existing = document.querySelector('.toast');
+      if (existing) existing.remove();
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    function getCurrentUser() {
+      return state.users.find(u => u.id === state.currentUserId) || null;
+    }
+
+    // =========================================================
+    // AUTH & NAVIGATION ACTIONS
+    // =========================================================
+    function loginAs(userId) {
+      const user = state.users.find(u => u.id === userId);
+      if (!user) return;
+      state.currentUserId = user.id;
+      if (user.role === 'student' && user.status === 'onboarding') {
+        state.activeTab = 'onboarding';
+      } else {
+        state.activeTab = 'dashboard';
+      }
+      state.modal = null;
+      saveState();
+      render();
+      showToast(`Masuk sebagai ${user.name}`);
+    }
+
+    function logout() {
+      state.currentUserId = null;
+      state.modal = null;
+      saveState();
+      render();
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      render();
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      render();
+      showToast('Data demo berhasil dikembalikan ke awal.');
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const user = state.users.find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        showToast('Email tidak ditemukan. Gunakan tombol Demo Login di bawah atau daftar baru.');
+        return;
+      }
+      loginAs(user.id);
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const goal = document.getElementById('regGoal').value;
+      if (!name || !email) return;
+
+      if (state.users.some(u => u.email.toLowerCase() === email)) {
+        showToast('Email sudah terdaftar, silakan langsung masuk.');
+        return;
+      }
+
+      const newUser = {
+        id: 'stu-' + Date.now(),
+        name,
+        email,
+        role: 'student',
+        status: 'onboarding',
+        batchId: null,
+        level: 'Belum Ditentukan',
+        quotaTotal: 0,
+        quotaUsed: 0,
+        onboarding: {
+          profileCompleted: false,
+          goal,
+          preferredTime: 'Malam (19:00 - 21:00 WIB)',
+          selfRating: '',
+          quizCompleted: false,
+          quizScore: null,
+          speakingSlot: '',
+          stage: 'new',
+          rubric: null
+        }
+      };
+      state.users.push(newUser);
+      loginAs(newUser.id);
+    }
+
+    // =========================================================
+    // STUDENT ONBOARDING & ACTIVE ACTIONS
+    // =========================================================
+    function saveOnboardingProfile(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      user.onboarding.goal = document.getElementById('obGoal').value;
+      user.onboarding.preferredTime = document.getElementById('obTime').value;
+      user.onboarding.selfRating = document.getElementById('obSelfRating').value.trim() || 'Ingin meningkatkan kepercayaan diri';
+      user.onboarding.profileCompleted = true;
+      saveState();
+      render();
+      showToast('Learning Profile tersimpan! Lanjut ke Tes Diagnostik.');
+    }
+
+    function submitDiagnosticQuiz(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      let score = 0;
+      for (const q of DIAGNOSTIC_QUESTIONS) {
+        const picked = document.querySelector(`input[name="${q.id}"]:checked`);
+        if (!picked) {
+          showToast('Jawab seluruh 5 pertanyaan terlebih dahulu ya.');
+          return;
+        }
+        if (Number(picked.value) === q.answer) score++;
+      }
+      user.onboarding.quizCompleted = true;
+      user.onboarding.quizScore = score;
+      saveState();
+      render();
+      showToast(`Tes diagnostik selesai! Skor kamu: ${score}/5.`);
+    }
+
+    function bookSpeakingSlot(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const slot = document.getElementById('obSlotSelect').value;
+      user.onboarding.speakingSlot = slot;
+      user.onboarding.stage = 'booked';
+      saveState();
+      render();
+      showToast('Jadwal 1-on-1 Speaking Check berhasil dipesan!');
+    }
+
+    function submitLeaveRequest(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const sessionDate = document.getElementById('leaveDate').value;
+      const reason = document.getElementById('leaveReason').value.trim();
+      if (!sessionDate || !reason) return;
+      state.leaveRequests.unshift({
+        id: 'lv-' + Date.now(),
+        studentId: user.id,
+        batchId: user.batchId,
+        sessionDate,
+        reason,
+        status: 'Pending'
+      });
+      saveState();
+      render();
+      showToast('Pengajuan izin berhasil dikirim ke pengajar & admin.');
+    }
+
+    function submitPaymentProof(invId) {
+      const inv = state.invoices.find(i => i.id === invId);
+      if (!inv) return;
+      inv.proofNote = 'Bukti transfer diunggah siswa pada ' + new Date().toLocaleDateString('id-ID');
+      inv.status = 'Pending';
+      saveState();
+      render();
+      showToast('Bukti pembayaran terkirim! Menunggu verifikasi Admin.');
+    }
+
+    // =========================================================
+    // TEACHER ACTIONS
+    // =========================================================
+    function openRubricModal(studentId) {
+      state.modal = { type: 'rubric', studentId };
+      render();
+    }
+
+    function submitPlacementRubric(e, studentId) {
+      e.preventDefault();
+      const student = state.users.find(u => u.id === studentId);
+      if (!student) return;
+      const grammar = Number(document.getElementById('rubGrammar').value);
+      const vocabulary = Number(document.getElementById('rubVocab').value);
+      const listening = Number(document.getElementById('rubListening').value);
+      const speaking = Number(document.getElementById('rubSpeaking').value);
+      const recommendedLevel = document.getElementById('rubLevel').value;
+      const notes = document.getElementById('rubNotes').value.trim();
+
+      student.onboarding.rubric = { grammar, vocabulary, listening, speaking, recommendedLevel, notes };
+      student.onboarding.stage = 'assessed';
+      student.level = 'Rekomendasi: ' + recommendedLevel;
+      state.modal = null;
+      saveState();
+      render();
+      showToast(`Hasil assessment ${student.name} dikirim ke Staff!`);
+    }
+
+    function recordAttendance(batchId, studentId, status) {
+      const today = '2026-11-28';
+      const student = state.users.find(u => u.id === studentId);
+      const existing = state.attendance.find(a => a.date === today && a.batchId === batchId && a.studentId === studentId);
+      const note = document.getElementById(`sessionNote-${batchId}`)?.value.trim() || 'Sesi berjalan lancar.';
+
+      if (!existing) {
+        state.attendance.unshift({
+          id: 'att-' + Date.now() + '-' + studentId,
+          date: today,
+          batchId,
+          studentId,
+          status,
+          note
+        });
+        if (student && (status === 'Hadir' || status === 'Alpa') && student.quotaUsed < student.quotaTotal) {
+          student.quotaUsed += 1;
+        }
+      } else {
+        const wasDeducted = existing.status === 'Hadir' || existing.status === 'Alpa';
+        const nowDeducted = status === 'Hadir' || status === 'Alpa';
+        if (student) {
+          if (!wasDeducted && nowDeducted && student.quotaUsed < student.quotaTotal) student.quotaUsed += 1;
+          if (wasDeducted && !nowDeducted && student.quotaUsed > 0) student.quotaUsed -= 1;
+        }
+        existing.status = status;
+        existing.note = note;
+      }
+      saveState();
+      render();
+      showToast(`Absensi ${student.name}: ${status}`);
+    }
+
+    function addNewMaterial(e) {
+      e.preventDefault();
+      const batchId = document.getElementById('matBatch').value;
+      const sessionNum = Number(document.getElementById('matSession').value);
+      const title = document.getElementById('matTitle').value.trim();
+      const type = document.getElementById('matType').value;
+      const status = document.getElementById('matStatus').value;
+      const summary = document.getElementById('matSummary').value.trim();
+      if (!title) return;
+
+      state.materials.unshift({
+        id: 'mat-' + Date.now(),
+        batchId,
+        sessionNum,
+        title,
+        type,
+        status,
+        summary
+      });
+      saveState();
+      render();
+      showToast('Materi pembelajaran berhasil ditambahkan!');
+    }
+
+    function toggleMaterialStatus(matId) {
+      const mat = state.materials.find(m => m.id === matId);
+      if (!mat) return;
+      mat.status = mat.status === 'published' ? 'draft' : 'published';
+      saveState();
+      render();
+      showToast(`Status materi diubah menjadi ${mat.status.toUpperCase()}`);
+    }
+
+    // =========================================================
+    // STAFF / ADMIN ACTIONS
+    // =========================================================
+    function openPlacementModal(studentId) {
+      state.modal = { type: 'placement', studentId };
+      render();
+    }
+
+    function confirmBatchPlacement(e, studentId) {
+      e.preventDefault();
+      const student = state.users.find(u => u.id === studentId);
+      const batchId = document.getElementById('placeBatchId').value;
+      const quota = Number(document.getElementById('placeQuota').value);
+      const batch = state.batches.find(b => b.id === batchId);
+      if (!student || !batch) return;
+
+      student.status = 'active';
+      student.batchId = batch.id;
+      student.level = student.onboarding?.rubric?.recommendedLevel || batch.level;
+      student.quotaTotal = quota;
+      student.quotaUsed = 0;
+      if (student.onboarding) student.onboarding.stage = 'placed';
+
+      state.invoices.unshift({
+        id: 'INV-2026-' + Math.floor(200 + Math.random() * 700),
+        studentId: student.id,
+        packageLabel: `Paket Awal ${quota}x Sesi (${batch.name})`,
+        amount: quota * 80000,
+        status: 'Pending',
+        date: '2026-11-28',
+        proofNote: 'Tagihan awal otomatis saat penempatan kelas'
+      });
+
+      state.modal = null;
+      saveState();
+      render();
+      showToast(`${student.name} resmi ditempatkan di ${batch.name}!`);
+    }
+
+    function verifyInvoice(invId) {
+      const inv = state.invoices.find(i => i.id === invId);
+      if (!inv || inv.status === 'Paid') return;
+      inv.status = 'Paid';
+      inv.proofNote = 'Lunas & Diverifikasi Admin';
+      const student = state.users.find(u => u.id === inv.studentId);
+      if (student) {
+        student.quotaTotal += 8;
+      }
+      saveState();
+      render();
+      showToast(`SPP ${inv.id} lunas! Kuota sesi ${student ? student.name : ''} otomatis +8.`);
+    }
+
+    function exportCSV(type) {
+      let csv = '';
+      let filename = '';
+      if (type === 'attendance') {
+        filename = 'jagobing-rekap-absensi.csv';
+        csv = 'Tanggal,Kelas,Siswa,Status,Catatan
+';
+        state.attendance.forEach(a => {
+          const b = state.batches.find(x => x.id === a.batchId)?.name || a.batchId;
+          const s = state.users.find(x => x.id === a.studentId)?.name || a.studentId;
+          csv += `"${a.date}","${b}","${s}","${a.status}","${a.note.replace(/"/g, '""')}"
+`;
+        });
+      } else {
+        filename = 'jagobing-laporan-spp.csv';
+        csv = 'No Invoice,Tanggal,Siswa,Paket,Nominal,Status,Keterangan
+';
+        state.invoices.forEach(i => {
+          const s = state.users.find(x => x.id === i.studentId)?.name || i.studentId;
+          csv += `"${i.id}","${i.date}","${s}","${i.packageLabel}",${i.amount},"${i.status}","${i.proofNote}"
+`;
+        });
+      }
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`File ${filename} berhasil diunduh.`);
+    }
+
+    // =========================================================
+    // RENDER: LOGIN & SELF-REGISTRATION SCREEN
+    // =========================================================
+    function renderLoginScreen() {
+      const isRegister = state.authMode === 'register';
+      return `
+        <div class="login-shell">
+          <div class="login-brand-pane">
+            <div class="login-brand-center">
+              <div class="login-logo-box">
+                ${getJagobingLogoSVG()}
+              </div>
+              <p class="login-tagline">
+                Portal belajar dan manajemen kelas bahasa Inggris terpadu untuk <strong>Student</strong>, <strong>Teacher</strong>, dan <strong>Staff</strong>.
+              </p>
+            </div>
+            ${getSwatchRibbonHTML()}
+          </div>
+
+          <div class="login-form-pane">
+            <div class="login-box">
+              <div class="card">
+                <div class="auth-tabs">
+                  <button class="auth-tab ${!isRegister ? 'active' : ''}" onclick="state.authMode='login'; render();">Masuk Portal</button>
+                  <button class="auth-tab ${isRegister ? 'active' : ''}" onclick="state.authMode='register'; render();">Daftar Siswa Baru</button>
+                </div>
+
+                ${!isRegister ? `
+                  <form onsubmit="handleLoginSubmit(event)">
+                    <div class="form-group">
+                      <label class="form-label">Email Akun</label>
+                      <input id="loginEmail" type="email" class="form-control" placeholder="contoh: nadia@student.jagobing.id" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Masuk ke Dashboard</button>
+                  </form>
+
+                  <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border-warm);">
+                    <div style="font-size:0.78rem; font-weight:700; color:var(--swatch-1); text-transform:uppercase; letter-spacing:0.4px;">
+                      Akses Cepat Demo (1-Klik Login)
+                    </div>
+                    <div class="demo-grid">
+                      <button type="button" class="demo-card" onclick="loginAs('stu-nadia')">
+                        <div class="demo-card-title">Nadia Putri</div>
+                        <div class="demo-card-sub">Student • Fase Onboarding</div>
+                      </button>
+                      <button type="button" class="demo-card" onclick="loginAs('stu-raka')">
+                        <div class="demo-card-title">Raka Pratama</div>
+                        <div class="demo-card-sub">Student • Kelas Aktif (B1)</div>
+                      </button>
+                      <button type="button" class="demo-card" onclick="loginAs('tch-clara')">
+                        <div class="demo-card-title">Ms. Clara</div>
+                        <div class="demo-card-sub">Teacher & Assessor</div>
+                      </button>
+                      <button type="button" class="demo-card" onclick="loginAs('stf-admin')">
+                        <div class="demo-card-title">Admin Jagobing</div>
+                        <div class="demo-card-sub">Staff / Operasional</div>
+                      </button>
+                    </div>
+                  </div>
+                ` : `
+                  <form onsubmit="handleRegisterSubmit(event)">
+                    <p style="font-size:0.84rem; color:var(--swatch-2); margin-bottom:14px;">
+                      Buat akun siswa baru untuk memulai sesi <strong>Onboarding & Placement Assessment</strong> gratis sebelum penempatan kelas.
+                    </p>
+                    <div class="form-group">
+                      <label class="form-label">Nama Lengkap</label>
+                      <input id="regName" type="text" class="form-control" placeholder="Nama lengkapmu" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Email Aktif</label>
+                      <input id="regEmail" type="email" class="form-control" placeholder="email@contoh.com" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Tujuan Utama Belajar</label>
+                      <select id="regGoal" class="form-control">
+                        <option value="Daily Conversation">Daily Conversation & Speaking</option>
+                        <option value="Business English">Business English & Kerja</option>
+                        <option value="Exam Preparation (IELTS/TOEFL)">Exam Preparation (IELTS / TOEFL)</option>
+                        <option value="Kids & Teens English">Kids & Teens English</option>
+                      </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Mulai Sesi Onboarding</button>
+                  </form>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // RENDER: STUDENT ONBOARDING & ASSESSMENT VIEW
+    // =========================================================
+    function renderStudentOnboarding(user) {
+      const ob = user.onboarding;
+      const currentStep = !ob.profileCompleted ? 1 : !ob.quizCompleted ? 2 : ob.stage === 'new' ? 3 : 4;
+
+      return `
+        <div class="hero-banner">
+          <div>
+            <h2>Selamat datang di jagobing, ${user.name}!</h2>
+            <p style="color:var(--swatch-5); font-size:0.92rem; max-width:640px;">
+              Selesaikan 3 langkah singkat di bawah ini agar tim pengajar kami dapat memetakan level CEFR dan mencarikan jadwal kelas yang paling pas untukmu.
+            </p>
+          </div>
+          <span class="badge badge-gold">Status: Onboarding & Assessment</span>
+        </div>
+
+        <div class="stepper">
+          <div class="step-item ${ob.profileCompleted ? 'done' : currentStep === 1 ? 'active' : ''}">
+            <div class="step-num">Langkah 1 ${ob.profileCompleted ? '✓' : ''}</div>
+            <div class="step-title">Learning Profile</div>
+          </div>
+          <div class="step-item ${ob.quizCompleted ? 'done' : currentStep === 2 ? 'active' : ''}">
+            <div class="step-num">Langkah 2 ${ob.quizCompleted ? '✓' : ''}</div>
+            <div class="step-title">Tes Diagnostik (5 Soal)</div>
+          </div>
+          <div class="step-item ${ob.stage !== 'new' ? 'done' : currentStep === 3 ? 'active' : ''}">
+            <div class="step-num">Langkah 3 ${ob.stage !== 'new' ? '✓' : ''}</div>
+            <div class="step-title">1-on-1 Speaking Check</div>
+          </div>
+          <div class="step-item ${ob.stage === 'assessed' ? 'active' : ''}">
+            <div class="step-num">Langkah 4</div>
+            <div class="step-title">Hasil Level & Kelas</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- STEP 1: LEARNING PROFILE -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:1.05rem;">1. Profil & Target Belajar</h3>
+              <span class="badge ${ob.profileCompleted ? 'badge-mahogany' : 'badge-peach'}">${ob.profileCompleted ? 'Selesai' : 'Perlu Diisi'}</span>
+            </div>
+            <form onsubmit="saveOnboardingProfile(event)">
+              <div class="form-group">
+                <label class="form-label">Fokus Belajar</label>
+                <select id="obGoal" class="form-control">
+                  <option ${ob.goal.includes('Daily') ? 'selected' : ''}>Daily Conversation & Travel</option>
+                  <option ${ob.goal.includes('Business') ? 'selected' : ''}>Business English & Meeting Fluency</option>
+                  <option ${ob.goal.includes('Exam') ? 'selected' : ''}>Exam Preparation (IELTS / TOEFL)</option>
+                  <option ${ob.goal.includes('Kids') ? 'selected' : ''}>Kids & Teens English</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferensi Jam Belajar</label>
+                <select id="obTime" class="form-control">
+                  <option ${ob.preferredTime.includes('Sore') ? 'selected' : ''}>Sore (16:00 - 18:00 WIB)</option>
+                  <option ${ob.preferredTime.includes('Malam') ? 'selected' : ''}>Malam (19:00 - 21:00 WIB)</option>
+                  <option ${ob.preferredTime.includes('Akhir Pekan') ? 'selected' : ''}>Akhir Pekan (Sabtu / Minggu)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pengalaman / Kendala Bahasa Inggris Saat Ini</label>
+                <input id="obSelfRating" type="text" class="form-control" value="${ob.selfRating}" placeholder="Contoh: Paham bacaan tapi masih gugup berbicara" />
+              </div>
+              <button type="submit" class="btn btn-outline btn-sm">Simpan Profil Belajar</button>
+            </form>
+          </div>
+
+          <!-- STEP 3 & 4: SPEAKING BOOKING & LEVEL RESULT -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:1.05rem;">3. Sesi 1-on-1 Speaking Check (15 Menit)</h3>
+              <span class="badge ${ob.stage === 'assessed' ? 'badge-rust' : ob.stage === 'booked' ? 'badge-coral' : 'badge-peach'}">
+                ${ob.stage === 'assessed' ? 'Sudah Dinilai' : ob.stage === 'booked' ? 'Terjadwal' : 'Belum Booking'}
+              </span>
+            </div>
+
+            ${ob.stage === 'assessed' && ob.rubric ? `
+              <div class="card-cream">
+                <div style="font-size:0.78rem; font-weight:700; color:var(--swatch-2); text-transform:uppercase;">Hasil Placement Assessment</div>
+                <div class="font-brand" style="font-size:1.65rem; color:var(--bg-dark); margin:4px 0 8px;">${ob.rubric.recommendedLevel}</div>
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; font-size:0.8rem;">
+                  <div><strong>Grammar:</strong> ${ob.rubric.grammar}/5</div>
+                  <div><strong>Vocab:</strong> ${ob.rubric.vocabulary}/5</div>
+                  <div><strong>Listening:</strong> ${ob.rubric.listening}/5</div>
+                  <div><strong>Speaking:</strong> ${ob.rubric.speaking}/5</div>
+                </div>
+                <p style="font-size:0.85rem; color:var(--swatch-1);"><strong>Catatan Pengajar:</strong> "${ob.rubric.notes}"</p>
+                <p style="font-size:0.8rem; color:var(--swatch-2); margin-top:10px;">
+                  Menunggu Admin menempatkanmu ke jadwal kelas yang sesuai. Kamu bisa menguji penempatan kelas dengan beralih ke peran <strong>Staff</strong> di sidebar!
+                </p>
+              </div>
+            ` : `
+              <p style="font-size:0.86rem; color:var(--swatch-2); margin-bottom:12px;">
+                Pilih jadwal ngobrol santai 15 menit bersama pengajar <strong>jagobing</strong> untuk mengecek kelancaran berbicara dan pelafalanmu.
+              </p>
+              <form onsubmit="bookSpeakingSlot(event)">
+                <div class="form-group">
+                  <label class="form-label">Pilih Slot Jadwal Tersedia</label>
+                  <select id="obSlotSelect" class="form-control">
+                    ${SPEAKING_SLOTS.map(s => `<option value="${s}" ${ob.speakingSlot === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" ${!ob.quizCompleted ? 'disabled' : ''}>
+                  ${ob.stage === 'booked' ? 'Perbarui Jadwal Speaking' : 'Konfirmasi Jadwal Speaking'}
+                </button>
+                ${!ob.quizCompleted ? `<div style="font-size:0.78rem; color:var(--swatch-3); margin-top:6px;">Selesaikan Tes Diagnostik di bawah terlebih dahulu untuk membuka jadwal.</div>` : ''}
+              </form>
+              ${ob.stage === 'booked' ? `
+                <div class="card-cream" style="margin-top:14px;">
+                  <div style="font-size:0.82rem; font-weight:700; color:var(--swatch-1);">Jadwal Terkonfirmasi:</div>
+                  <div style="font-size:0.9rem; font-weight:600; margin:2px 0 6px;">${ob.speakingSlot}</div>
+                  <div style="font-size:0.78rem; color:var(--swatch-2);">Tips: Beralih ke akun <strong>Ms. Clara (Teacher)</strong> di sidebar untuk mencoba menilai sesi assessment milik ${user.name}.</div>
+                </div>
+              ` : ''}
+            `}
+          </div>
+        </div>
+
+        <!-- STEP 2: DIAGNOSTIC QUIZ -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:1.05rem;">2. Tes Diagnostik Mandiri (Grammar & Vocabulary)</h3>
+              <p style="font-size:0.83rem; color:var(--swatch-2);">5 pertanyaan singkat untuk membantu pengajar menyiapkan topik sesi 1-on-1.</p>
+            </div>
+            ${ob.quizCompleted ? `<span class="badge badge-mahogany">Skor Tertulis: ${ob.quizScore} / 5</span>` : `<span class="badge badge-coral">Belum Dikerjakan</span>`}
+          </div>
+          <form onsubmit="submitDiagnosticQuiz(event)">
+            <div class="grid-2">
+              ${DIAGNOSTIC_QUESTIONS.map(q => `
+                <div class="card-cream">
+                  <div style="font-weight:600; font-size:0.88rem; margin-bottom:10px;">${q.question}</div>
+                  ${q.options.map((opt, idx) => `
+                    <label class="quiz-option">
+                      <input type="radio" name="${q.id}" value="${idx}" ${ob.quizCompleted && idx === q.answer ? 'checked' : ''} />
+                      <span>${opt}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              `).join('')}
+            </div>
+            <button type="submit" class="btn btn-primary">${ob.quizCompleted ? 'Kirim Ulang Jawaban Tes' : 'Selesaikan Tes Diagnostik'}</button>
+          </form>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // RENDER: ACTIVE STUDENT VIEWS
+    // =========================================================
+    function renderStudentActive(user) {
+      const batch = state.batches.find(b => b.id === user.batchId) || state.batches[0];
+      const teacher = state.users.find(u => u.id === batch.teacherId);
+      const batchMaterials = state.materials.filter(m => m.batchId === batch.id && m.status === 'published');
+      const myAttendance = state.attendance.filter(a => a.studentId === user.id);
+      const myInvoices = state.invoices.filter(i => i.studentId === user.id);
+      const remaining = Math.max(0, user.quotaTotal - user.quotaUsed);
+      const pct = user.quotaTotal > 0 ? Math.round((user.quotaUsed / user.quotaTotal) * 100) : 0;
+
+      if (state.activeTab === 'materials') {
+        return `
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Modul & Materi Kelas (${batch.name})</h3>
+            <div class="grid-2">
+              ${batchMaterials.map(m => `
+                <div class="card-cream">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                    <span class="badge badge-mahogany">Sesi ${m.sessionNum}</span>
+                    <span style="font-size:0.78rem; font-weight:600; color:var(--swatch-2);">${m.type}</span>
+                  </div>
+                  <div style="font-weight:700; font-size:0.98rem; margin-bottom:4px;">${m.title}</div>
+                  <p style="font-size:0.84rem; color:var(--swatch-1); margin-bottom:12px;">${m.summary}</p>
+                  <button class="btn btn-primary btn-sm" onclick="showToast('Membuka modul ${m.title}...')">Unduh Modul</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.activeTab === 'attendance') {
+        return `
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-bottom:12px;">Riwayat Kehadiran</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Tanggal</th><th>Status</th><th>Catatan Pengajar</th></tr></thead>
+                  <tbody>
+                    ${myAttendance.map(a => `
+                      <tr>
+                        <td>${a.date}</td>
+                        <td><span class="badge ${a.status === 'Hadir' ? 'badge-mahogany' : a.status === 'Izin' ? 'badge-coral' : 'badge-alert'}">${a.status}</span></td>
+                        <td>${a.note}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:12px;">Ajukan Izin / Reschedule (Maks H-24 Jam)</h3>
+              <form onsubmit="submitLeaveRequest(event)">
+                <div class="form-group">
+                  <label class="form-label">Tanggal Sesi</label>
+                  <input id="leaveDate" type="date" class="form-control" value="2026-12-03" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Alasan Izin</label>
+                  <input id="leaveReason" type="text" class="form-control" placeholder="Contoh: Acara keluarga / perjalanan dinas" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Kirim Pengajuan Izin</button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.activeTab === 'billing') {
+        return `
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Tagihan SPP & Perpanjangan Paket</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>No. Invoice</th><th>Paket</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody>
+                  ${myInvoices.map(inv => `
+                    <tr>
+                      <td><strong>${inv.id}</strong><div style="font-size:0.76rem; color:var(--swatch-2);">${inv.date}</div></td>
+                      <td>${inv.packageLabel}</td>
+                      <td><strong>${formatRupiah(inv.amount)}</strong></td>
+                      <td><span class="badge ${inv.status === 'Paid' ? 'badge-mahogany' : 'badge-coral'}">${inv.status}</span></td>
+                      <td>
+                        ${inv.status !== 'Paid'
+                          ? `<button class="btn btn-primary btn-sm" onclick="submitPaymentProof('${inv.id}')">Unggah Bukti Bayar</button>`
+                          : `<span style="font-size:0.8rem; color:var(--swatch-1);">Terverifikasi</span>`
+                        }
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      // Default Student Dashboard
+      return `
+        <div class="hero-banner">
+          <div>
+            <div style="font-size:0.8rem; color:var(--accent-gold); font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Kelas Berikutnya</div>
+            <h2>${batch.nextTopic}</h2>
+            <p style="color:var(--swatch-5); font-size:0.9rem;">
+              ${batch.nextSessionDate} • Pengajar: <strong>${teacher ? teacher.name : 'Ms. Clara'}</strong>
+            </p>
+          </div>
+          <a href="${batch.meetingLink}" target="_blank" rel="noopener" class="btn btn-gold">Masuk Ruang Kelas</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="kpi-card">
+            <div class="kpi-label">Level Belajar Aktif</div>
+            <div class="kpi-value" style="font-size:1.35rem;">${user.level}</div>
+            <div class="kpi-note">${batch.name}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sisa Kuota Pertemuan</div>
+            <div class="kpi-value">${remaining} <span style="font-size:0.95rem; font-weight:500;">dari ${user.quotaTotal} sesi</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+            ${remaining <= 2 ? `<div class="kpi-note" style="color:var(--swatch-3); font-weight:600;">Kuota hampir habis — siap perpanjangan!</div>` : `<div class="kpi-note">Jadwal rutin: ${batch.schedule}</div>`}
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Status SPP Terkini</div>
+            <div class="kpi-value" style="font-size:1.35rem;">${myInvoices[0]?.status || 'Paid'}</div>
+            <div class="kpi-note">${myInvoices[0]?.packageLabel || 'Paket Aktif'}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3>Materi Terbaru yang Sudah Terbit</h3>
+            <button class="btn btn-outline btn-sm" onclick="setTab('materials')">Lihat Semua Materi</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:0;">
+            ${batchMaterials.slice(0, 2).map(m => `
+              <div class="card-cream">
+                <span class="badge badge-mahogany">Sesi ${m.sessionNum}</span>
+                <div style="font-weight:700; margin:8px 0 4px;">${m.title}</div>
+                <p style="font-size:0.83rem; color:var(--swatch-1);">${m.summary}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // RENDER: TEACHER VIEW
+    // =========================================================
+    function renderTeacherView(user) {
+      const onboardingStudents = state.users.filter(u => u.role === 'student' && u.status === 'onboarding');
+      const activeStudents = state.users.filter(u => u.role === 'student' && u.status === 'active');
+
+      if (state.activeTab === 'assessments') {
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <h3>Antrean Placement Assessment Siswa Baru</h3>
+                <p style="font-size:0.84rem; color:var(--swatch-2);">Isi rubrik skor 1–5 setelah sesi 1-on-1 Speaking Check selesai agar Admin dapat menempatkan siswa ke kelas.</p>
+              </div>
+              <span class="badge badge-gold">${onboardingStudents.length} Calon Siswa</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Calon Siswa</th>
+                    <th>Target & Preferensi</th>
+                    <th>Skor Tes Tertulis</th>
+                    <th>Jadwal Speaking</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${onboardingStudents.map(s => `
+                    <tr>
+                      <td><strong>${s.name}</strong><div style="font-size:0.76rem; color:var(--swatch-2);">${s.email}</div></td>
+                      <td>${s.onboarding.goal}<div style="font-size:0.76rem; color:var(--swatch-2);">${s.onboarding.preferredTime}</div></td>
+                      <td><strong>${s.onboarding.quizScore !== null ? s.onboarding.quizScore + ' / 5' : 'Belum Tes'}</strong></td>
+                      <td>${s.onboarding.speakingSlot || 'Belum Pilih Slot'}</td>
+                      <td>
+                        <span class="badge ${s.onboarding.stage === 'assessed' ? 'badge-rust' : s.onboarding.stage === 'booked' ? 'badge-coral' : 'badge-peach'}">
+                          ${s.onboarding.stage === 'assessed' ? 'Sudah Dinilai' : s.onboarding.stage === 'booked' ? 'Siap Assessment' : 'Profil Baru'}
+                        </span>
+                      </td>
+                      <td>
+                        <button class="btn btn-primary btn-sm" onclick="openRubricModal('${s.id}')">
+                          ${s.onboarding.stage === 'assessed' ? 'Edit Rubrik' : 'Isi Rubrik Level'}
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.activeTab === 'materials') {
+        return `
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-bottom:12px;">Unggah Materi Pertemuan Baru</h3>
+              <form onsubmit="addNewMaterial(event)">
+                <div class="form-group">
+                  <label class="form-label">Pilih Kelas / Batch</label>
+                  <select id="matBatch" class="form-control">
+                    ${state.batches.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="grid-2" style="margin-bottom:0; gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label">Pertemuan Ke-</label>
+                    <input id="matSession" type="number" class="form-control" value="8" min="1" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Visibilitas</label>
+                    <select id="matStatus" class="form-control">
+                      <option value="published">Published (Tampil di Siswa)</option>
+                      <option value="draft">Draft (Simpan Dulu)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Judul Modul</label>
+                  <input id="matTitle" type="text" class="form-control" placeholder="Contoh: Module 08: Presentation Pitching" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Tipe File</label>
+                  <select id="matType" class="form-control">
+                    <option>PDF Worksheet</option>
+                    <option>PDF + Audio Listening</option>
+                    <option>Slides + Speaking Prompt</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Ringkasan Materi</label>
+                  <input id="matSummary" type="text" class="form-control" placeholder="Ringkasan singkat tujuan pertemuan..." />
+                </div>
+                <button type="submit" class="btn btn-primary">Simpan Materi</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:12px;">Daftar Modul & Kontrol Visibilitas</h3>
+              ${state.materials.map(m => {
+                const b = state.batches.find(x => x.id === m.batchId);
+                return `
+                  <div class="card-cream" style="margin-bottom:10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                      <span style="font-size:0.76rem; font-weight:700; color:var(--swatch-2);">${b ? b.name : ''} • Sesi ${m.sessionNum}</span>
+                      <button class="btn btn-outline btn-sm" onclick="toggleMaterialStatus('${m.id}')">
+                        ${m.status === 'published' ? 'Published ✓' : 'Draft (Klik Terbitkan)'}
+                      </button>
+                    </div>
+                    <div style="font-weight:700; margin-top:6px;">${m.title}</div>
+                    <div style="font-size:0.82rem; color:var(--swatch-1);">${m.summary}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Default Teacher Dashboard: Schedule + Quick Attendance + Assessment Alert
+      return `
+        <div class="grid-3">
+          <div class="kpi-card">
+            <div class="kpi-label">Kelas Diampu</div>
+            <div class="kpi-value">${state.batches.length} Batch</div>
+            <div class="kpi-note">${activeStudents.length} siswa aktif terdaftar</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Antrean Assessment</div>
+            <div class="kpi-value">${onboardingStudents.filter(s => s.onboarding.stage === 'booked').length} Siswa</div>
+            <div class="kpi-note">Menunggu sesi 1-on-1 & skor rubrik</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Modul Terbit</div>
+            <div class="kpi-value">${state.materials.filter(m => m.status === 'published').length} Modul</div>
+            <div class="kpi-note">Siap diakses siswa di portal</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3>Quick Attendance & Session Log Hari Ini (28 Nov 2026)</h3>
+            <button class="btn btn-outline btn-sm" onclick="setTab('assessments')">Buka Assessment Queue (${onboardingStudents.length})</button>
+          </div>
+
+          ${state.batches.map(batch => {
+            const roster = activeStudents.filter(s => s.batchId === batch.id);
+            return `
+              <div class="card-cream" style="margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                  <div>
+                    <div style="font-weight:700; font-size:1rem;">${batch.name}</div>
+                    <div style="font-size:0.8rem; color:var(--swatch-2);">${batch.schedule} • ${batch.nextTopic}</div>
+                  </div>
+                  <a href="${batch.meetingLink}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Buka Link Kelas</a>
+                </div>
+
+                <div class="form-group">
+                  <input id="sessionNote-${batch.id}" type="text" class="form-control" placeholder="Tulis ringkasan materi hari ini (Session Log) sebelum klik absensi..." />
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Nama Siswa</th><th>Sisa Kuota</th><th>Absensi 1-Klik</th></tr></thead>
+                    <tbody>
+                      ${roster.map(st => {
+                        const rem = Math.max(0, st.quotaTotal - st.quotaUsed);
+                        return `
+                          <tr>
+                            <td><strong>${st.name}</strong></td>
+                            <td>${rem} / ${st.quotaTotal} sesi</td>
+                            <td>
+                              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button class="btn btn-primary btn-sm" onclick="recordAttendance('${batch.id}','${st.id}','Hadir')">Hadir</button>
+                                <button class="btn btn-outline btn-sm" onclick="recordAttendance('${batch.id}','${st.id}','Izin')">Izin</button>
+                                <button class="btn btn-danger btn-sm" onclick="recordAttendance('${batch.id}','${st.id}','Alpa')">Alpa</button>
+                              </div>
+                            </td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // RENDER: STAFF / ADMIN VIEW
+    // =========================================================
+    function renderStaffView() {
+      const onboardingStudents = state.users.filter(u => u.role === 'student' && u.status === 'onboarding');
+      const activeStudents = state.users.filter(u => u.role === 'student' && u.status === 'active');
+      const totalPaid = state.invoices.filter(i => i.status === 'Paid').reduce((acc, x) => acc + x.amount, 0);
+
+      if (state.activeTab === 'billing') {
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3>Manajemen Tagihan SPP & Verifikasi Pembayaran</h3>
+                <p style="font-size:0.84rem; color:var(--swatch-2);">Menyetujui pembayaran berstatus Pending otomatis menambah +8 kuota pertemuan ke akun siswa.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="exportCSV('billing')">Export Laporan SPP (CSV)</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Invoice</th><th>Siswa</th><th>Paket</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody>
+                  ${state.invoices.map(inv => {
+                    const st = state.users.find(u => u.id === inv.studentId);
+                    return `
+                      <tr>
+                        <td><strong>${inv.id}</strong><div style="font-size:0.76rem; color:var(--swatch-2);">${inv.date}</div></td>
+                        <td>${st ? st.name : inv.studentId}</td>
+                        <td>${inv.packageLabel}<div style="font-size:0.75rem; color:var(--swatch-2);">${inv.proofNote}</div></td>
+                        <td><strong>${formatRupiah(inv.amount)}</strong></td>
+                        <td><span class="badge ${inv.status === 'Paid' ? 'badge-mahogany' : 'badge-coral'}">${inv.status}</span></td>
+                        <td>
+                          ${inv.status !== 'Paid'
+                            ? `<button class="btn btn-primary btn-sm" onclick="verifyInvoice('${inv.id}')">Verifikasi Lunas (+8 Sesi)</button>`
+                            : `<span style="font-size:0.8rem; color:var(--swatch-1);">Terverifikasi ✓</span>`
+                          }
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.activeTab === 'attendance') {
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+              <h3>Rekap Kehadiran Seluruh Kelas</h3>
+              <button class="btn btn-outline btn-sm" onclick="exportCSV('attendance')">Export Rekap Absensi (CSV)</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Tanggal</th><th>Kelas</th><th>Siswa</th><th>Status</th><th>Catatan Sesi</th></tr></thead>
+                <tbody>
+                  ${state.attendance.map(a => {
+                    const b = state.batches.find(x => x.id === a.batchId);
+                    const s = state.users.find(x => x.id === a.studentId);
+                    return `
+                      <tr>
+                        <td>${a.date}</td>
+                        <td>${b ? b.name : a.batchId}</td>
+                        <td><strong>${s ? s.name : a.studentId}</strong></td>
+                        <td><span class="badge ${a.status === 'Hadir' ? 'badge-mahogany' : a.status === 'Izin' ? 'badge-coral' : 'badge-alert'}">${a.status}</span></td>
+                        <td>${a.note}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      // Default Staff Dashboard: KPIs + Onboarding Pipeline + Active Students
+      return `
+        <div class="grid-4">
+          <div class="kpi-card">
+            <div class="kpi-label">Siswa Aktif</div>
+            <div class="kpi-value">${activeStudents.length}</div>
+            <div class="kpi-note">Tersebar di ${state.batches.length} batch</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pipeline Onboarding</div>
+            <div class="kpi-value">${onboardingStudents.length}</div>
+            <div class="kpi-note">${onboardingStudents.filter(s => s.onboarding.stage === 'assessed').length} siap ditempatkan</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">SPP Terverifikasi</div>
+            <div class="kpi-value" style="font-size:1.3rem;">${formatRupiah(totalPaid)}</div>
+            <div class="kpi-note">Periode berjalan</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ekspor Cepat</div>
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+              <button class="btn btn-outline btn-sm" onclick="exportCSV('attendance')">CSV Absensi</button>
+              <button class="btn btn-outline btn-sm" onclick="exportCSV('billing')">CSV Keuangan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PIPELINE CALON SISWA (ONBOARDING -> ASSESSED -> PLACEMENT) -->
+        <div class="card" style="margin-bottom:22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div>
+              <h3>Pipeline Calon Siswa (Onboarding & Assessment)</h3>
+              <p style="font-size:0.84rem; color:var(--swatch-2);">Siswa yang sudah dinilai oleh pengajar dapat langsung ditempatkan ke kelas reguler dalam 1 klik.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Calon Siswa</th>
+                  <th>Tahap Onboarding</th>
+                  <th>Rekomendasi Pengajar</th>
+                  <th>Catatan Rubrik</th>
+                  <th>Penempatan Kelas</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${onboardingStudents.length === 0 ? `
+                  <tr><td colspan="5" style="text-align:center; color:var(--swatch-2);">Semua calon siswa sudah ditempatkan ke kelas!</td></tr>
+                ` : onboardingStudents.map(s => `
+                  <tr>
+                    <td><strong>${s.name}</strong><div style="font-size:0.76rem; color:var(--swatch-2);">${s.onboarding.goal}</div></td>
+                    <td>
+                      <span class="badge ${s.onboarding.stage === 'assessed' ? 'badge-rust' : s.onboarding.stage === 'booked' ? 'badge-coral' : 'badge-peach'}">
+                        ${s.onboarding.stage === 'assessed' ? 'Assessed • Siap Kelas' : s.onboarding.stage === 'booked' ? 'Assessment Booked' : 'Baru Daftar'}
+                      </span>
+                    </td>
+                    <td><strong>${s.onboarding.rubric ? s.onboarding.rubric.recommendedLevel : 'Menunggu Pengajar'}</strong></td>
+                    <td style="max-width:280px; font-size:0.82rem;">${s.onboarding.rubric ? s.onboarding.rubric.notes : 'Belum ada catatan rubrik'}</td>
+                    <td>
+                      <button class="btn btn-primary btn-sm" onclick="openPlacementModal('${s.id}')">Tempatkan ke Kelas</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ACTIVE STUDENTS & BATCHES -->
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Daftar Siswa Aktif & Kuota Sesi</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nama Siswa</th><th>Batch Kelas</th><th>Level</th><th>Kuota Sesi</th><th>Status</th></tr></thead>
+              <tbody>
+                ${activeStudents.map(s => {
+                  const b = state.batches.find(x => x.id === s.batchId);
+                  const rem = Math.max(0, s.quotaTotal - s.quotaUsed);
+                  return `
+                    <tr>
+                      <td><strong>${s.name}</strong><div style="font-size:0.76rem; color:var(--swatch-2);">${s.email}</div></td>
+                      <td>${b ? b.name : '-'}</td>
+                      <td>${s.level}</td>
+                      <td><strong>${rem} tersisa</strong> (${s.quotaUsed}/${s.quotaTotal} terpakai)</td>
+                      <td><span class="badge badge-mahogany">Active Student</span></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // RENDER: MODALS (TEACHER RUBRIC & STAFF BATCH PLACEMENT)
+    // =========================================================
+    function renderModal() {
+      if (!state.modal) return '';
+
+      if (state.modal.type === 'rubric') {
+        const student = state.users.find(u => u.id === state.modal.studentId);
+        if (!student) return '';
+        const r = student.onboarding.rubric || { grammar: 3, vocabulary: 3, listening: 3, speaking: 3, recommendedLevel: 'Elementary (A2)', notes: '' };
+        return `
+          <div class="modal-backdrop" onclick="if(event.target===this){state.modal=null;render();}">
+            <div class="modal-card">
+              <h3 class="font-brand" style="font-size:1.55rem; margin-bottom:4px;">Placement Rubric — ${student.name}</h3>
+              <p style="font-size:0.83rem; color:var(--swatch-2); margin-bottom:14px;">
+                Skor Tes Tertulis: <strong>${student.onboarding.quizScore ?? 0}/5</strong> • Target: ${student.onboarding.goal}
+              </p>
+              <form onsubmit="submitPlacementRubric(event, '${student.id}')">
+                <div class="grid-2" style="gap:10px; margin-bottom:8px;">
+                  <div class="form-group">
+                    <label class="form-label">Grammar (1–5)</label>
+                    <input id="rubGrammar" type="number" min="1" max="5" class="form-control" value="${r.grammar}" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Vocabulary (1–5)</label>
+                    <input id="rubVocab" type="number" min="1" max="5" class="form-control" value="${r.vocabulary}" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Listening (1–5)</label>
+                    <input id="rubListening" type="number" min="1" max="5" class="form-control" value="${r.listening}" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Speaking Fluency (1–5)</label>
+                    <input id="rubSpeaking" type="number" min="1" max="5" class="form-control" value="${r.speaking}" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Rekomendasi Level CEFR</label>
+                  <select id="rubLevel" class="form-control">
+                    <option ${r.recommendedLevel.includes('Starter') ? 'selected' : ''}>Starter (A1)</option>
+                    <option ${r.recommendedLevel.includes('Elementary') ? 'selected' : ''}>Elementary (A2)</option>
+                    <option ${r.recommendedLevel.includes('Pre-Intermediate') ? 'selected' : ''}>Pre-Intermediate (B1)</option>
+                    <option ${r.recommendedLevel.includes('Intermediate (B2)') ? 'selected' : ''}>Intermediate (B2)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Catatan Karakter & Rekomendasi Belajar</label>
+                  <textarea id="rubNotes" rows="3" class="form-control" required placeholder="Tuliskan kekuatan dan area fokus siswa...">${r.notes}</textarea>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                  <button type="button" class="btn btn-outline" onclick="state.modal=null;render();">Batal</button>
+                  <button type="submit" class="btn btn-primary">Simpan & Kirim ke Staff</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.modal.type === 'placement') {
+        const student = state.users.find(u => u.id === state.modal.studentId);
+        if (!student) return '';
+        return `
+          <div class="modal-backdrop" onclick="if(event.target===this){state.modal=null;render();}">
+            <div class="modal-card">
+              <h3 class="font-brand" style="font-size:1.55rem; margin-bottom:4px;">Penempatan Kelas — ${student.name}</h3>
+              <p style="font-size:0.83rem; color:var(--swatch-2); margin-bottom:14px;">
+                Rekomendasi Pengajar: <strong>${student.onboarding?.rubric?.recommendedLevel || 'Belum dinilai (Pilih manual)'}</strong>
+              </p>
+              <form onsubmit="confirmBatchPlacement(event, '${student.id}')">
+                <div class="form-group">
+                  <label class="form-label">Pilih Batch Kelas</label>
+                  <select id="placeBatchId" class="form-control">
+                    ${state.batches.map(b => `<option value="${b.id}">${b.name} (${b.schedule})</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Paket Pertemuan Awal</label>
+                  <select id="placeQuota" class="form-control">
+                    <option value="8">Paket Reguler — 8x Pertemuan (Rp 640.000)</option>
+                    <option value="12">Paket Intensif — 12x Pertemuan (Rp 960.000)</option>
+                  </select>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                  <button type="button" class="btn btn-outline" onclick="state.modal=null;render();">Batal</button>
+                  <button type="submit" class="btn btn-primary">Aktifkan Siswa & Buat Tagihan</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    // =========================================================
+    // MAIN RENDER CONTROLLER
+    // =========================================================
+    function render() {
+      const root = document.getElementById('app');
+      const user = getCurrentUser();
+
+      if (!user) {
+        root.innerHTML = renderLoginScreen();
+        return;
+      }
+
+      // Build Navigation Menu per Role & Status
+      let navItems = [];
+      let roleLabel = '';
+      if (user.role === 'student' && user.status === 'onboarding') {
+        roleLabel = 'Student • Onboarding Mode';
+        navItems = [
+          { id: 'onboarding', label: 'Onboarding & Assessment' }
+        ];
+      } else if (user.role === 'student') {
+        roleLabel = `Student • ${user.level}`;
+        navItems = [
+          { id: 'dashboard', label: 'Beranda Kelas' },
+          { id: 'materials', label: 'Materi & Modul' },
+          { id: 'attendance', label: 'Kehadiran & Izin' },
+          { id: 'billing', label: 'Keuangan / SPP' }
+        ];
+      } else if (user.role === 'teacher') {
+        roleLabel = 'Teacher & CEFR Assessor';
+        const qCount = state.users.filter(u => u.role === 'student' && u.status === 'onboarding').length;
+        navItems = [
+          { id: 'dashboard', label: 'Jadwal & Absensi' },
+          { id: 'assessments', label: 'Assessment Queue', badge: qCount },
+          { id: 'materials', label: 'Materi & Kurikulum' }
+        ];
+      } else {
+        roleLabel = 'Staff / Admin Operasional';
+        const pCount = state.users.filter(u => u.role === 'student' && u.status === 'onboarding').length;
+        navItems = [
+          { id: 'dashboard', label: 'Operasional & Onboarding', badge: pCount },
+          { id: 'attendance', label: 'Rekap Kehadiran' },
+          { id: 'billing', label: 'Keuangan / SPP' }
+        ];
+      }
+
+      let mainView = '';
+      if (user.role === 'student' && user.status === 'onboarding') {
+        mainView = renderStudentOnboarding(user);
+      } else if (user.role === 'student') {
+        mainView = renderStudentActive(user);
+      } else if (user.role === 'teacher') {
+        mainView = renderTeacherView(user);
+      } else {
+        mainView = renderStaffView();
+      }
+
+      root.innerHTML = `
+        <div class="app-shell">
+          <aside class="sidebar">
+            <div>
+              ${getSwatchRibbonHTML()}
+              <div class="sidebar-top">
+                <div class="sidebar-logo">
+                  ${getJagobingLogoSVG()}
+                </div>
+                <div class="user-pill">
+                  <div class="user-pill-name">${user.name}</div>
+                  <div class="user-pill-role">${roleLabel}</div>
+                </div>
+                <nav class="nav-list">
+                  ${navItems.map(item => `
+                    <button class="nav-item ${state.activeTab === item.id ? 'active' : ''}" onclick="setTab('${item.id}')">
+                      <span>${item.label}</span>
+                      ${item.badge ? `<span class="badge badge-coral">${item.badge}</span>` : ''}
+                    </button>
+                  `).join('')}
+                </nav>
+              </div>
+            </div>
+
+            <div class="sidebar-bottom">
+              <div class="switcher-label">Quick Role Switcher</div>
+              <div class="switcher-grid">
+                <button class="switcher-btn" onclick="loginAs('stu-nadia')">Nadia (New)</button>
+                <button class="switcher-btn" onclick="loginAs('stu-raka')">Raka (Aktif)</button>
+                <button class="switcher-btn" onclick="loginAs('tch-clara')">Ms. Clara</button>
+                <button class="switcher-btn" onclick="loginAs('stf-admin')">Admin Staff</button>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-gold btn-sm" style="flex:1;" onclick="logout()">Keluar</button>
+                <button class="btn btn-outline btn-sm" onclick="resetDemoData()" title="Reset Demo Data">Reset</button>
+              </div>
+            </div>
+          </aside>
+
+          <main class="main-area">
+            <header class="topbar">
+              <div>
+                <h1 class="page-title">Portal Akademik jagobing</h1>
+                <div class="page-subtitle">Sinkronisasi real-time antar peran • Siap deploy di Cloudflare Pages</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="badge badge-peach">Sabtu, 28 Nov 2026</span>
+              </div>
+            </header>
+            <div class="content-body">
+              ${mainView}
+            </div>
+          </main>
+        </div>
+        ${renderModal()}
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
