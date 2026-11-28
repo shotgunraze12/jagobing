@@ -774,25 +774,25 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'jagobing_portal_v2';
+    const STORAGE_KEY = 'jagobing_portal_v3';
 
     const DEFAULT_STATE = {
       currentUserId: null,
       activeTab: null,
       users: [
         {
-          id: 'u_clara',
-          name: 'Ms. Clara',
-          email: 'clara@jagobing.id',
+          id: 'u_dee',
+          name: 'Ms. Dee',
+          email: 'dee@jagobing.id',
           password: 'jagobing123',
           role: 'teacher',
           subtitle: 'Teacher & CEFR Assessor',
-          initials: 'MC'
+          initials: 'MD'
         },
         {
-          id: 'u_raka',
-          name: 'Raka Pratama',
-          email: 'raka@jagobing.id',
+          id: 'u_fajar',
+          name: 'Fajar Nugroho',
+          email: 'fajar@jagobing.id',
           password: 'jagobing123',
           role: 'student',
           status: 'active',
@@ -801,12 +801,12 @@
           quotaRemaining: 6,
           quotaTotal: 8,
           goal: 'Business & Daily Conversation',
-          initials: 'RP'
+          initials: 'FN'
         },
         {
-          id: 'u_alya',
-          name: 'Alya Ramadhani',
-          email: 'alya@jagobing.id',
+          id: 'u_tiara',
+          name: 'Tiara Lestari',
+          email: 'tiara@jagobing.id',
           password: 'jagobing123',
           role: 'student',
           status: 'active',
@@ -815,12 +815,12 @@
           quotaRemaining: 5,
           quotaTotal: 8,
           goal: 'IELTS Preparation',
-          initials: 'AR'
+          initials: 'TL'
         },
         {
-          id: 'u_salsa',
-          name: 'Salsabila Azzahra',
-          email: 'salsa@jagobing.id',
+          id: 'u_nabila',
+          name: 'Nabila Safitri',
+          email: 'nabila@jagobing.id',
           password: 'jagobing123',
           role: 'student',
           status: 'active',
@@ -829,12 +829,12 @@
           quotaRemaining: 7,
           quotaTotal: 8,
           goal: 'Daily Conversation',
-          initials: 'SA'
+          initials: 'NS'
         },
         {
-          id: 'u_bima',
-          name: 'Bima Nugraha',
-          email: 'bima@jagobing.id',
+          id: 'u_rendra',
+          name: 'Rendra Wicaksono',
+          email: 'rendra@jagobing.id',
           password: 'jagobing123',
           role: 'student',
           status: 'active',
@@ -843,12 +843,12 @@
           quotaRemaining: 4,
           quotaTotal: 8,
           goal: 'Travel & Speaking Confidence',
-          initials: 'BN'
+          initials: 'RW'
         },
         {
-          id: 'u_nadia',
-          name: 'Nadia Putri',
-          email: 'nadia@jagobing.id',
+          id: 'u_maya',
+          name: 'Maya Anggraini',
+          email: 'maya@jagobing.id',
           password: 'jagobing123',
           role: 'student',
           status: 'onboarding',
@@ -864,12 +864,12 @@
           assessmentSlot: 'Sabtu, 28 Nov 2026 • 16:00 WIB',
           assessmentStatus: 'booked',
           rubric: null,
-          initials: 'NP'
+          initials: 'MA'
         },
         {
-          id: 'u_dimas',
-          name: 'Dimas Saputra',
-          email: 'dimas@jagobing.id',
+          id: 'u_yoga',
+          name: 'Yoga Firmansyah',
+          email: 'yoga@jagobing.id',
           password: 'jagobing123',
           role: 'student',
           status: 'onboarding',
@@ -885,16 +885,16 @@
           assessmentSlot: 'Sabtu, 28 Nov 2026 • 16:30 WIB',
           assessmentStatus: 'booked',
           rubric: null,
-          initials: 'DS'
+          initials: 'YF'
         },
         {
-          id: 'u_admin',
-          name: 'Admin Jagobing',
-          email: 'admin@jagobing.id',
+          id: 'u_ari',
+          name: 'Ari',
+          email: 'ari@jagobing.id',
           password: 'jagobing123',
           role: 'staff',
           subtitle: 'Operasional & Akademik',
-          initials: 'AJ'
+          initials: 'AR'
         }
       ],
       batches: [
@@ -904,7 +904,7 @@
           level: 'Pre-Intermediate (B1)',
           schedule: 'Selasa & Kamis • 19:00 – 20:30 WIB',
           sessionInfo: 'Session 7: Expressing Opinions & Polite Disagreement',
-          teacherId: 'u_clara',
+          teacherId: 'u_dee',
           meetingLink: 'https://meet.google.com/jagobing-b1-04',
           sessionNote: ''
         },
@@ -914,7 +914,7 @@
           level: 'Elementary (A2)',
           schedule: 'Rabu & Jumat • 17:00 – 18:30 WIB',
           sessionInfo: 'Session 4: Storytelling in Past Tense',
-          teacherId: 'u_clara',
+          teacherId: 'u_dee',
           meetingLink: 'https://meet.google.com/jagobing-a2-06',
           sessionNote: ''
         }
@@ -924,7 +924,7 @@
           id: 'att_1',
           date: '2026-11-26',
           batchId: 'b_04',
-          studentId: 'u_raka',
+          studentId: 'u_fajar',
           status: 'Hadir',
           note: 'Aktif berdiskusi menggunakan conditional sentences dan memberikan contoh relevan.'
         },
@@ -932,7 +932,7 @@
           id: 'att_2',
           date: '2026-11-26',
           batchId: 'b_04',
-          studentId: 'u_alya',
+          studentId: 'u_tiara',
           status: 'Hadir',
           note: 'Pelafalan jelas, perlu memperkaya kosakata transisi opini.'
         },
@@ -940,7 +940,7 @@
           id: 'att_3',
           date: '2026-11-27',
           batchId: 'b_06',
-          studentId: 'u_salsa',
+          studentId: 'u_nabila',
           status: 'Hadir',
           note: 'Sudah lancar membedakan regular & irregular past verbs.'
         }
@@ -987,25 +987,25 @@
         {
           id: 'INV-2026-1101',
           date: '2026-11-15',
-          studentId: 'u_raka',
+          studentId: 'u_fajar',
           packageLabel: 'Paket Reguler 8 Sesi (B1)',
           amount: 850000,
           status: 'Paid',
-          proofNote: 'Transfer BCA a.n. Raka Pratama'
+          proofNote: 'Transfer BCA a.n. Fajar Nugroho'
         },
         {
           id: 'INV-2026-1102',
           date: '2026-11-20',
-          studentId: 'u_salsa',
+          studentId: 'u_nabila',
           packageLabel: 'Paket Reguler 8 Sesi (A2)',
           amount: 800000,
           status: 'Paid',
-          proofNote: 'Transfer Mandiri a.n. Salsabila A.'
+          proofNote: 'Transfer Mandiri a.n. Nabila S.'
         },
         {
           id: 'INV-2026-1103',
           date: '2026-11-27',
-          studentId: 'u_bima',
+          studentId: 'u_rendra',
           packageLabel: 'Perpanjangan 8 Sesi (A2)',
           amount: 800000,
           status: 'Pending',
@@ -1015,7 +1015,7 @@
       leaveRequests: [
         {
           id: 'lr_1',
-          studentId: 'u_alya',
+          studentId: 'u_tiara',
           batchId: 'b_04',
           date: '2026-12-01',
           reason: 'Ada jadwal dinas luar kota dari kantor',
@@ -1490,7 +1490,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Nama Pengirim & Metode Transfer</label>
-            <input id="proofNoteInput" class="form-input" required placeholder="Contoh: Transfer BCA a.n. Raka Pratama" />
+            <input id="proofNoteInput" class="form-input" required placeholder="Contoh: Transfer BCA a.n. Fajar Nugroho" />
           </div>
           <div style="display:flex; justify-content:flex-end; gap:8px;">
             <button type="button" class="btn btn-outline" onclick="closeModal()">Batal</button>
@@ -1626,10 +1626,10 @@
     /* ---------------- VIEWS ---------------- */
     function renderLogin() {
       const quickAccounts = [
-        state.users.find(u => u.id === 'u_clara'),
-        state.users.find(u => u.id === 'u_raka'),
-        state.users.find(u => u.id === 'u_nadia'),
-        state.users.find(u => u.id === 'u_admin')
+        state.users.find(u => u.id === 'u_dee'),
+        state.users.find(u => u.id === 'u_fajar'),
+        state.users.find(u => u.id === 'u_maya'),
+        state.users.find(u => u.id === 'u_ari')
       ].filter(Boolean);
 
       return `
@@ -1667,7 +1667,7 @@
               <form onsubmit="handleLoginForm(event)">
                 <div class="form-group">
                   <label class="form-label">Alamat Email</label>
-                  <input id="loginEmail" type="email" class="form-input" required placeholder="nama@jagobing.id" value="clara@jagobing.id" />
+                  <input id="loginEmail" type="email" class="form-input" required placeholder="nama@jagobing.id" value="dee@jagobing.id" />
                 </div>
                 <div class="form-group">
                   <label class="form-label">Kata Sandi</label>
@@ -2043,7 +2043,7 @@
             </div>
             <form onsubmit="bookAssessmentSlot(event)">
               <div class="form-group">
-                <label class="form-label">Jadwal Sesi 15 Menit Bersama Assessor (Ms. Clara)</label>
+                <label class="form-label">Jadwal Sesi 15 Menit Bersama Assessor (Ms. Dee)</label>
                 <select id="obSlot" class="form-select">
                   <option value="Sabtu, 28 Nov 2026 • 16:00 WIB" ${user.assessmentSlot === 'Sabtu, 28 Nov 2026 • 16:00 WIB' ? 'selected' : ''}>Sabtu, 28 Nov 2026 • 16:00 WIB</option>
                   <option value="Sabtu, 28 Nov 2026 • 16:30 WIB" ${user.assessmentSlot === 'Sabtu, 28 Nov 2026 • 16:30 WIB' ? 'selected' : ''}>Sabtu, 28 Nov 2026 • 16:30 WIB</option>
@@ -2133,7 +2133,7 @@
             <div>
               <span class="badge badge-gold">Kelas Berikutnya</span>
               <h2>${batch.name}</h2>
-              <div style="font-size:0.9rem; opacity:0.92;">${batch.schedule} • Pengajar: <strong>${teacher ? teacher.name : 'Ms. Clara'}</strong></div>
+              <div style="font-size:0.9rem; opacity:0.92;">${batch.schedule} • Pengajar: <strong>${teacher ? teacher.name : 'Ms. Dee'}</strong></div>
               <div style="font-size:0.84rem; opacity:0.82; margin-top:4px;">Topik: ${batch.sessionInfo}</div>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
